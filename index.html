@@ -64,7 +64,7 @@ input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
   <section id="ticket">
     <h2>Open a ticket</h2>
     <form id="form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="3c255744-70e9-44c6-a8e9-1de480eb2d29">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
       <input type="hidden" name="subject" value="New repair ticket">
       <input type="hidden" name="from_name" value="Shop website">
       <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
@@ -81,19 +81,25 @@ input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
       <label>Device (brand and model, if you know it) <input name="device"></label>
       <label>What's going on? <textarea name="message" rows="5" required></textarea></label>
       <small>Please don't include passwords in this form.</small>
+      <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
       <button class="btn" type="submit">Submit ticket</button>
       <p id="status" role="status"></p>
     </form>
   </section>
 </main>
 
-<footer><div class="wrap">Zaid's Computer Build & Repair, Fairlawn & Akron Ohio, Monday–Friday 7:30 a.m.–6:00 p.m., closed Saturday and Sunday</div></footer>
+<footer><div class="wrap">Zaid's Computer Build & Repair, Local Meetup, Monday–Friday 7:30 a.m.–6:00 p.m., closed Saturday and Sunday</div></footer>
 
 <script>
 const form = document.getElementById('form');
 const note = document.getElementById('status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
+  const captcha = form.querySelector('[name=h-captcha-response]');
+  if (!captcha || !captcha.value) {
+    note.textContent = 'Please complete the captcha first.';
+    return;
+  }
   const button = form.querySelector('button');
   button.disabled = true;
   note.textContent = 'Sending your ticket…';
@@ -106,8 +112,10 @@ form.addEventListener('submit', async e => {
   } catch {
     note.textContent = 'Your ticket didn’t send. Please try again in a few minutes.';
   }
+  window.hcaptcha?.reset();
   button.disabled = false;
 });
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
