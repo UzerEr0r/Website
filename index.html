@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaid's Computer Build & Repair | Computer building, troubleshooting and repair</title>
+<meta name="description" content="Custom PC builds and computer repair. Open a repair ticket online.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#0f4c3a;--paper:#f3f6f5;--card:#fff;--ink:#14201c;--tag:#ffc83d;--line:#c5d1cc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding:0 1.25rem}
+header{background:var(--board);color:#fff;padding:1.25rem 0 4rem}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav a{color:#fff}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1;font-stretch:120%;font-weight:800;max-width:14ch;margin:3.5rem 0 1rem}
+header p{max-width:34rem}
+.btn{display:inline-block;background:var(--tag);color:var(--ink);border:0;border-radius:4px;padding:.8rem 1.4rem;font:700 1rem Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+section{padding-top:3.5rem}
+h2{font-stretch:115%;font-size:1.8rem;margin:0 0 1rem}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+form{background:var(--card);border:1px solid var(--line);border-top:10px solid var(--tag);border-radius:6px;padding:1.5rem;max-width:40rem;display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.65rem;border:1px solid #84958e;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid #2f80ed;outline-offset:2px}
+.hide{display:none}
+footer{margin-top:4rem;padding:2rem 0;background:var(--board);color:#fff}
+@media(max-width:36rem){dl div{grid-template-columns:1fr;gap:.25rem}}
+/* Black and purple theme */
+:root{color-scheme:dark;--paper:#000;--card:#121016;--ink:#f4f1fa;--line:#3a3247;--board:#000;--tag:#8b3dff}
+header{border-bottom:4px solid var(--tag)}
+footer{border-top:4px solid var(--tag)}
+h2,dt,nav strong{color:#b98cff}
+.btn{background:#7c2ee8;color:#fff}
+input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
+:focus-visible{outline-color:#b98cff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><strong>Zaid's Computer Build & Repair</strong><span>Phone contact coming soon</span></nav>
+    <h1>Computers built and fixed right!</h1>
+    <p>Custom PC builds, repairs, and upgrades from a local shop. Tell us what's wrong and we'll get back to you within 30 minutes during business hours.</p>
+    <a class="btn" href="#ticket">Submit a ticket</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What we do</h2>
+    <dl>
+      <div><dt>Custom builds</dt><dd>Gaming and workstation computers custom tailored to your performance and budget needs.</dd></div>
+      <div><dt>Repairs</dt><dd>No power, blue screens, overheating, slow performance and broken parts, advanced troubleshooting available.</dd></div>
+      <div><dt>Upgrades</dt><dd>CPU, Motherboard, RAM, Graphics Cards, Power Supplies, Storage, Cooling.</dd></div>
+      <div><dt>Virus cleanup and data help</dt><dd>Malware removal, backups, data transfers.</dd></div>
+    </dl>
+  </section>
+
+  <section id="ticket">
+    <h2>Open a ticket</h2>
+    <form id="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="3c255744-70e9-44c6-a8e9-1de480eb2d29">
+      <input type="hidden" name="subject" value="New repair ticket">
+      <input type="hidden" name="from_name" value="Shop website">
+      <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+      <label>What do you need?
+        <select name="service" required>
+          <option value="">Choose one</option>
+          <option>Repair</option><option>Custom build</option><option>Upgrade</option>
+          <option>Virus or data help</option><option>Something else</option>
+        </select>
+      </label>
+      <label>Device (brand and model, if you know it) <input name="device"></label>
+      <label>What's going on? <textarea name="message" rows="5" required></textarea></label>
+      <small>Please don't include passwords in this form.</small>
+      <button class="btn" type="submit">Submit ticket</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap">Zaid's Computer Build & Repair, Fairlawn & Akron Ohio, Monday–Friday 7:30 a.m.–6:00 p.m., closed Saturday and Sunday</div></footer>
+
+<script>
+const form = document.getElementById('form');
+const note = document.getElementById('status');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  note.textContent = 'Sending your ticket…';
+  try {
+    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const data = await res.json();
+    if (!data.success) throw new Error();
+    form.reset();
+    note.textContent = 'Ticket sent. We’ll be in touch soon.';
+  } catch {
+    note.textContent = 'Your ticket didn’t send. Please try again in a few minutes.';
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
