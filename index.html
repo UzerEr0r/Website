@@ -4,86 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zaid's Computer Build & Repair | Computer building, troubleshooting and repair</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237c3aed'/><path d='M9 9h14L9 23h14' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <meta name="description" content="Custom PC builds and computer repair. Open a repair ticket online.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--board:#0f4c3a;--paper:#f3f6f5;--card:#fff;--ink:#14201c;--tag:#ffc83d;--line:#c5d1cc}
+:root{color-scheme:dark;--bg:#09090b;--card:#121216;--ink:#f4f4f5;--mute:#a1a1aa;--line:#27272a;--accent:#7c3aed;--hi:#b794ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 Archivo,system-ui,sans-serif}
-.wrap{max-width:64rem;margin:auto;padding:0 1.25rem}
-header{background:var(--board);color:#fff;padding:1.25rem 0 4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:56rem;margin:auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line);padding:1.25rem 0 4.5rem}
 nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-nav a{color:#fff}
-h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1;font-stretch:120%;font-weight:800;max-width:14ch;margin:3.5rem 0 1rem}
-header p{max-width:34rem}
-.btn{display:inline-block;background:var(--tag);color:var(--ink);border:0;border-radius:4px;padding:.8rem 1.4rem;font:700 1rem Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-section{padding-top:3.5rem}
-h2{font-stretch:115%;font-size:1.8rem;margin:0 0 1rem}
+a{color:var(--hi)}
+nav a{text-decoration:none}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.1;letter-spacing:-.02em;margin:4rem 0 .75rem}
+header p,.note{color:var(--mute)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.75rem 1.4rem;font:600 1rem Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+section{padding-top:4rem}
+h2{font-size:1.5rem;margin:0 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.cards div,form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+h3{margin:0;color:var(--hi);font-size:1.05rem}
+.cards p{margin:.25rem 0 0;color:var(--mute)}
 dl{margin:0}
-dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
-dt{font-weight:700}dd{margin:0}
-form{background:var(--card);border:1px solid var(--line);border-top:10px solid var(--tag);border-radius:6px;padding:1.5rem;max-width:40rem;display:grid;gap:1rem}
+dl div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+dd{margin:0;font-weight:700;white-space:nowrap}
+form{max-width:36rem;display:grid;gap:1rem}
 label{display:grid;gap:.3rem;font-weight:600}
-input,select,textarea{font:inherit;padding:.65rem;border:1px solid #84958e;border-radius:4px;background:#fff;color:var(--ink);width:100%}
-:focus-visible{outline:3px solid #2f80ed;outline-offset:2px}
+input,select,textarea{font:inherit;width:100%;padding:.65rem;border:1px solid #52525b;border-radius:8px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .hide{display:none}
-footer{margin-top:4rem;padding:2rem 0;background:var(--board);color:#fff}
-@media(max-width:36rem){dl div{grid-template-columns:1fr;gap:.25rem}}
-/* Black and purple theme */
-:root{color-scheme:dark;--paper:#000;--card:#121016;--ink:#f4f1fa;--line:#3a3247;--board:#000;--tag:#8b3dff}
-header{border-bottom:4px solid var(--tag)}
-footer{border-top:4px solid var(--tag)}
-h2,dt,nav strong{color:#b98cff}
-.btn{background:#7c2ee8;color:#fff}
-input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
-:focus-visible{outline-color:#b98cff}
+footer{margin-top:4rem;padding:2rem 0;border-top:1px solid var(--line);color:var(--mute)}
+.top{position:sticky;top:0;z-index:2;background:#09090bee;border-bottom:1px solid var(--line);padding:.8rem 0}
+.top nav{align-items:center}
+.top span{display:flex;gap:1.25rem}
+.top a{color:var(--ink)}
+header{padding:0 0 4.5rem;background:radial-gradient(ellipse at 50% 0,#2e1065 0,transparent 70%);text-align:center}
+header .btn{margin:.5rem .25rem}
+.ghost{background:transparent;border:1px solid var(--accent)}
+.btn:hover{filter:brightness(1.15)}
+section{scroll-margin-top:4rem}
+.cards div:hover{border-color:var(--accent)}
+h4{margin:1.5rem 0 0;color:var(--hi)}
+form{margin:auto}
+#ticket h2{text-align:center}
 </style>
 </head>
 <body>
+<div class="top"><nav class="wrap"><strong>Zaid's Computer Build & Repair</strong><span><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#ticket">Contact</a></span></nav></div>
 <header>
   <div class="wrap">
-    <nav><strong>Zaid's Computer Build & Repair</strong><span>Phone contact coming soon</span></nav>
-    <h1>Computers built and fixed right!</h1>
-    <p>Custom PC builds, repairs, and upgrades from a local shop. Tell us what's wrong and we'll get back to you within 30 minutes during business hours.</p>
+    <h1>PCs built and repaired right.</h1>
+    <p>Local service with replies within 30 minutes during business hours.</p>
     <a class="btn" href="#ticket">Submit a ticket</a>
+    <a class="btn ghost" href="#pricing">See pricing</a>
   </div>
 </header>
 
 <main class="wrap">
-  <section>
-    <h2>What we do</h2>
-    <dl>
-      <div><dt>Custom builds</dt><dd>Gaming and workstation computers custom tailored to your performance and budget needs.</dd></div>
-      <div><dt>Repairs</dt><dd>No power, blue screens, overheating, slow performance and broken parts, advanced troubleshooting available.</dd></div>
-      <div><dt>Upgrades</dt><dd>CPU, Motherboard, RAM, Graphics Cards, Power Supplies, Storage, Cooling.</dd></div>
-      <div><dt>Virus cleanup and data help</dt><dd>Malware removal, backups, data transfers.</dd></div>
-    </dl>
+  <section id="services">
+    <h2>Services</h2>
+    <div class="cards">
+      <div><h3>Custom builds</h3><p>Gaming and workstation PCs made for your budget.</p></div>
+      <div><h3>Repairs</h3><p>Power, crashes, heat and speed problems.</p></div>
+      <div><h3>Upgrades</h3><p>Faster parts, more storage, better cooling.</p></div>
+      <div><h3>Virus and data</h3><p>Malware removal, backups and transfers.</p></div>
+    </div>
   </section>
 
   <section id="pricing">
     <h2>Pricing</h2>
-    <p>Starting prices for labor. Parts are extra, and you approve a quote before we begin.</p>
+    <p class="note">Starting prices for labor. Parts are extra.</p>
+    <h4>Repair and software</h4>
     <dl>
-      <div><dt>Diagnostic</dt><dd>$35, waived if we do the repair</dd></div>
-      <div><dt>Tune-up and cleaning</dt><dd>$60</dd></div>
-      <div><dt>Virus and malware removal</dt><dd>$90</dd></div>
-      <div><dt>Windows reinstall with drivers</dt><dd>$90</dd></div>
-      <div><dt>Data backup or transfer</dt><dd>$80</dd></div>
-      <div><dt>RAM install</dt><dd>$30</dd></div>
-      <div><dt>SSD install with drive cloning</dt><dd>$75</dd></div>
-      <div><dt>Graphics card or power supply install</dt><dd>$40</dd></div>
-      <div><dt>CPU, cooler or motherboard swap</dt><dd>$60</dd></div>
-      <div><dt>Custom PC build, standard</dt><dd>$125</dd></div>
-      <div><dt>Custom PC build, complex cooling or cabling</dt><dd>$200</dd></div>
-      <div><dt>Other work</dt><dd>$60 per hour</dd></div>
+      <div><dt>Diagnostic (free with repair)</dt><dd>$25</dd></div>
+      <div><dt>Tune-up and cleaning</dt><dd>$45</dd></div>
+      <div><dt>Virus removal</dt><dd>$65</dd></div>
+      <div><dt>Windows reinstall</dt><dd>$65</dd></div>
+      <div><dt>Data backup or transfer</dt><dd>$50</dd></div>
+    </dl>
+    <h4>Upgrades</h4>
+    <dl>
+      <div><dt>RAM install</dt><dd>$20</dd></div>
+      <div><dt>SSD install and clone</dt><dd>$50</dd></div>
+      <div><dt>Graphics card or power supply</dt><dd>$30</dd></div>
+      <div><dt>CPU or cooler swap</dt><dd>$40</dd></div>
+      <div><dt>Motherboard swap</dt><dd>$90</dd></div>
+    </dl>
+    <h4>Builds and other work</h4>
+    <dl>
+      <div><dt>Standard PC build</dt><dd>$90</dd></div>
+      <div><dt>Advanced PC build</dt><dd>$140</dd></div>
+      <div><dt>Other work, per hour</dt><dd>$45</dd></div>
     </dl>
   </section>
 
+  <section>
+    <h2>How it works</h2>
+    <div class="cards">
+      <div><h3>1. Send a ticket</h3><p>Tell us the problem or what you want built.</p></div>
+      <div><h3>2. Approve a quote</h3><p>No work starts until you say yes.</p></div>
+      <div><h3>3. Meet up</h3><p>We arrange a local handoff.</p></div>
+    </div>
+  </section>
+
   <section id="ticket">
-    <h2>Open a ticket</h2>
+    <h2>Submit a ticket</h2>
     <form id="form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="3c255744-70e9-44c6-a8e9-1de480eb2d29">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
       <input type="hidden" name="subject" value="New repair ticket">
       <input type="hidden" name="from_name" value="Shop website">
       <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
@@ -97,8 +125,8 @@ input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
           <option>Virus or data help</option><option>Something else</option>
         </select>
       </label>
-      <label>Device (brand and model, if you know it) <input name="device"></label>
-      <label>What's going on? <textarea name="message" rows="5" required></textarea></label>
+      <label>Device (optional) <input name="device"></label>
+      <label>Describe the problem or project <textarea name="message" rows="5" required></textarea></label>
       <small>Please don't include passwords in this form.</small>
       <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
       <button class="btn" type="submit">Submit ticket</button>
@@ -107,7 +135,7 @@ input,select,textarea{background:#000;color:var(--ink);border-color:#6d5a8c}
   </section>
 </main>
 
-<footer><div class="wrap">Zaid's Computer Build & Repair, Local Meetup, Monday–Friday 7:30 a.m.–6:00 p.m., closed Saturday and Sunday</div></footer>
+<footer><div class="wrap">Zaid's Computer Build & Repair · Local meetup · Mon–Fri, 7:30 a.m.–6 p.m.</div></footer>
 
 <script>
 const form = document.getElementById('form');
